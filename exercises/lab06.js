@@ -35,4 +35,3 @@ $(document).mousemove(function (event) {
     });
   }
 });
- 
