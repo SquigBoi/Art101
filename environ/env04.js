@@ -2,6 +2,8 @@ let environmentTitle = "Endless Street";
 
 let environmentElements = ["an unmoving sun sits over head, but it really isn't too warm out", "the chipped pavement makes the whole place look like plastic", "the houses and apartments all have (mostly) fake doors", "some windows have lights, but they go out quickly when you notice"];
 
+let freakedout = false
+
 let mainEntity = {
     name: "lil' guy",
     type: "robotic",
@@ -10,8 +12,11 @@ let mainEntity = {
     favoriteElement: environmentElements[1]
 };
 
+//this sets up the basis for how the surroundings are cycled
 let counter = 0
 let subcounter = 0
+
+//this click function cycles surroundings text, refreshing when it reaches the end
 $("#surroundings").click(function(){
     counter = counter + 1;
     subcounter = subcounter + 1;
@@ -23,16 +28,22 @@ $("#surroundings").click(function(){
     console.log(environmentElements[subcounter-1])
 });
 
-//! doesn't work but I procrastinated too long and need to get the next lab going!!!
-$("#waitinggame").click(function(){
-    let lightanswer = prompt("On a scale of 1-100, how bright would you like it to be?");
-        if (0 < lightanswer < 100){
-            $("body").css("saturation", lightanswer, "%");
-        };
-});
-
+//this click function grabs the mood from the mainentity variable and displays it
 $("#feelings").click(function(){
     $("#top h3").html("Lil guy: " + mainEntity.mood + ".");
 
     console.log(mainEntity.mood)
+}); 
+
+//a two part JQuery function that sees our guy shy away from the user
+$("#stupid_thing").mouseenter(function(){
+    console.log("entered!")
+   $("#stupid_thing").animate({opacity: "50%"},"500ms","swing");
+   $("#little_guy_notice").html("Little guy is scared of you!");
+});
+
+$("#stupid_thing").mouseleave(function(){
+    console.log("left!")
+   $("#stupid_thing").animate({opacity: "100%"},"500ms","swing");
+   $("#little_guy_notice").html("Hey little guy, what are you thinking of doing?");
 });
