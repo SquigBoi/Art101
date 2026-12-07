@@ -46,4 +46,4 @@ $("#stupid_thing").mouseleave(function(){
     console.log("left!")
    $("#stupid_thing").animate({opacity: "100%"},"500ms","swing");
    $("#little_guy_notice").html("Hey little guy, what are you thinking of doing?");
-});
+}); 
